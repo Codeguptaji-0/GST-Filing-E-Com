@@ -20,6 +20,14 @@ GSTR return report.xlsx
 Sales Report.xlsx
 b2cs_upload.csv
 
+# --- Node / Build / Environment ---
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+
 # --- Local scratch scripts ---
 scratch_inspect*.py
 

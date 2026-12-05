@@ -28,6 +28,8 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/codeguptaji-0/gst-filing-e-com:latest
+          tags: |
+            ghcr.io/codeguptaji-0/gst-filing-e-com:latest
+            ghcr.io/codeguptaji-0/gst-filing-e-com:v-${{ github.run_number }}
           labels: |
             org.opencontainers.image.source=https://github.com/Codeguptaji-0/GST-Filing-E-Com

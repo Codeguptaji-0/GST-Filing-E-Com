@@ -125,10 +125,208 @@ Included in the same INR 49/month All-Access Pass, the SellerStack Tool Bank roa
 `;
 }
 
+interface RouteSeoConfig {
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  twitterTitle: string;
+  twitterDescription: string;
+  h1: string;
+  sections: Array<{ heading: string; body: string }>;
+}
+
+const ROUTE_SEO: Record<string, RouteSeoConfig> = {
+  '/': {
+    title: 'SellerStack — GSTR-1 & GSTR-3B Tool for E-Commerce',
+    description:
+      'Generate portal-ready GSTR-1 & GSTR-3B JSONs from Amazon, Flipkart & Meesho tax reports in seconds. 15-day free trial, then ₹49/month.',
+    ogTitle: 'SellerStack — ₹49/mo Tool Bank for Amazon, Flipkart & Meesho Sellers',
+    ogDescription:
+      'Drop your marketplace GST report folder (zips included) and get GST-portal-ready GSTR-1 & GSTR-3B JSONs plus an Excel reconciliation workbook.',
+    twitterTitle: 'SellerStack — GSTR-1 & GSTR-3B Filing + Tool Bank (₹49/mo)',
+    twitterDescription:
+      'Built for Indian Amazon, Flipkart & Meesho sellers. 15-day free trial, then ₹49/month All-Access Pass via Razorpay.',
+    h1: 'SellerStack — GSTR-1 & GSTR-3B Tool for Indian E-Commerce Sellers',
+    sections: [
+      {
+        heading: 'Automated Multi-Marketplace GST Return Preparation',
+        body: 'SellerStack consolidates monthly tax reports from Amazon Seller Central (MTR B2C CSV and GST Ready-to-File XLSX), Flipkart Seller Hub (GSTR Return Report and Sales Report XLSX), Meesho Supplier Panel (GST Report ZIP and Supplier Tax Invoice ZIP), and GST Portal GSTR-2B JSON files. Simply select your raw folder—nested zip archives are unpacked in memory, PDF invoice copies are ignored, and wrong-month files are automatically skipped.',
+      },
+      {
+        heading: 'GSTN-Validated JSONs & 3-Sheet Excel Audit Workbook',
+        body: 'Before you download gstr1_full and gstr3b JSON files, SellerStack validates GSTIN mod-36 checksums, remaps retired Place of Supply codes (25 to 26 and 28 to 37), detects RET191240 intra-state IGST and inter-state CGST/SGST mismatches, checks GST 2.0 40% slabs and UQC codes, and reconciles HSN promo-tax values across a 3-sheet styled Excel workbook.',
+      },
+      {
+        heading: '15-Day Free Trial & Ephemeral Data Privacy',
+        body: 'Every new seller account receives a full 15-day free trial upon Google sign-in with no credit card required, followed by the ₹49/month All-Access Pass via Razorpay UPI, cards, or netbanking. All uploaded marketplace files stay in isolated ephemeral storage and are automatically deleted within 1 hour, while only lightweight filing summary totals are stored in your private account history.',
+      },
+    ],
+  },
+  '/tool/gst-helper': {
+    title: 'GST Helper — Amazon, Flipkart & Meesho GSTR-1 Tool',
+    description:
+      'Upload raw Amazon, Flipkart, Meesho & GSTR-2B reports to build GSTN-validated GSTR-1 and GSTR-3B JSONs and a 3-sheet Excel audit workbook.',
+    ogTitle: 'SellerStack GST Helper — Multi-Marketplace GSTR-1 & GSTR-3B Builder',
+    ogDescription:
+      'Consolidate Amazon MTR, Flipkart GSTR/Sales, Meesho tax ZIPs, and GSTR-2B ITC into portal-ready JSONs without manual Excel formulas.',
+    twitterTitle: 'GST Helper — Auto-Build GSTR-1 & GSTR-3B from Seller Reports',
+    twitterDescription:
+      'Drop Amazon, Flipkart, Meesho & GSTR-2B files to generate GST-portal-ready GSTR-1, GSTR-3B JSON, and Excel reconciliation workbooks.',
+    h1: 'GST Helper Workspace for Amazon, Flipkart & Meesho',
+    sections: [
+      {
+        heading: 'Supported Marketplace Tax Reports & Auto-Detection',
+        body: 'The GST Helper workspace accepts an entire folder of raw marketplace downloads without manual renaming or unzipping. It automatically detects Amazon MTR B2C CSV and GST Ready-to-File XLSX files, Flipkart GSTR Return Report and Sales / Cash Back XLSX files, Meesho GST Report ZIP archives (tcs_sales.xlsx and tcs_sales_return.xlsx) and Supplier Tax Invoice ZIPs, plus your GST Portal GSTR-2B JSON and error reports.',
+      },
+      {
+        heading: 'Complete GSTR-1, GSTR-3B & GSTN Rule Checks',
+        body: 'Your output package includes the combined GSTR-1 portal JSON covering Table 5 (B2CL), Table 7 (B2CS), Table 12 (HSN B2C with promo-tax reconciliation), and Table 13 (Document Series), alongside individual table JSONs, Offline Tool B2CS CSV, GSTR-3B verification JSON (Tables 3.1, 3.2, Table 4 ITC from GSTR-2B, and Table 5), and a 3-sheet Excel audit workbook.',
+      },
+      {
+        heading: 'Built-In Error Prevention Before You Upload to gst.gov.in',
+        body: 'SellerStack runs pre-flight portal validations before generating downloads: GSTIN format and mod-36 check-digit verification, automatic retired state code remapping from 25 to 26 and 28 to 37, RET191240 tax-split enforcement, 16-character document number validation, valid UQC code checks, and HSN summary reconciliation against B2CS and B2CL taxable values. Temporary job files are isolated per account and deleted automatically within 1 hour.',
+      },
+    ],
+  },
+  '/tools': {
+    title: 'SellerStack Tool Bank — E-Commerce Seller Utilities',
+    description:
+      'Explore the SellerStack Tool Bank for Indian online sellers: live GST Helper plus upcoming settlement, return loss, and margin calculators.',
+    ogTitle: 'SellerStack Tool Bank — All Seller Utilities in One ₹49/mo Pass',
+    ogDescription:
+      'One ₹49/month All-Access Pass unlocks GST Helper today plus upcoming Settlement Reconciliation, Return & Claim Tracker, and SKU Margin tools.',
+    twitterTitle: 'SellerStack Tool Bank — Utilities for Indian Online Sellers',
+    twitterDescription:
+      'One ₹49/month subscription unlocks GST Helper and every upcoming tool built for Amazon, Flipkart, and Meesho sellers.',
+    h1: 'SellerStack Tool Bank for Indian Marketplace Sellers',
+    sections: [
+      {
+        heading: 'Flagship Live Tool: GST Helper for E-Commerce',
+        body: 'GST Helper is live today inside the SellerStack Tool Bank, converting raw Amazon, Flipkart, Meesho, and GSTR-2B reports into GSTN-validated GSTR-1 and GSTR-3B portal JSONs, Offline Tool CSVs, and 3-sheet CA-ready Excel workbooks in seconds. Built for Indian GST-registered sellers and tax practitioners managing monthly marketplace filings across multiple states and GST slabs.',
+      },
+      {
+        heading: 'Upcoming Tools Included in the ₹49/month All-Access Pass',
+        body: 'Every SellerStack subscriber receives access to new utilities as they ship without separate per-tool fees. The Tool Bank roadmap includes Marketplace Settlement & Payment Reconciliation to audit TCS/TDS and shipping deductions, Return & Claim Loss Tracker for courier damage and SPF claims, SKU Margin & Commission Calculator across marketplace fee slabs, and Multi-Platform Inventory Sync Helper.',
+      },
+      {
+        heading: 'Designed for Speed, Accuracy & Small-Ticket Affordability',
+        body: 'Instead of paying separately for heavy enterprise suites or spending hours matching spreadsheets by hand every month, Indian e-commerce sellers get focused single-purpose workflows under one ₹49/month pass after a full 15-day free trial. Every utility in the SellerStack Tool Bank shares your single Google sign-in, private Firestore filing history, and Razorpay subscription, while uploaded tax files are processed ephemerally in isolated temporary storage and automatically deleted within 1 hour.',
+      },
+    ],
+  },
+  '/pricing': {
+    title: 'SellerStack Pricing — 15-Day Free Trial, ₹49/month',
+    description:
+      'Start with a 15-day free trial upon Google sign-in, then ₹49/month via Razorpay UPI, cards, or netbanking for every tool in SellerStack.',
+    ogTitle: 'SellerStack Pricing — 15-Day Free Trial & ₹49/month All-Access Pass',
+    ogDescription:
+      'No credit card needed for your 15-day trial. Subscribe for ₹49/month via Razorpay to unlock GST Helper and all upcoming SellerStack tools.',
+    twitterTitle: 'SellerStack Pricing — 15-Day Free Trial, Then ₹49/month',
+    twitterDescription:
+      'Try SellerStack free for 15 days with Google Sign-In. Upgrade for ₹49/month via Razorpay UPI, RuPay/Visa/Mastercard, or Netbanking.',
+    h1: 'Simple ₹49/month Pricing with a 15-Day Free Trial',
+    sections: [
+      {
+        heading: '15-Day Full-Featured Free Trial on Google Sign-In',
+        body: 'Every new SellerStack account starts with an automatic 15-day free trial—no credit card or upfront payment mandate required. During your trial, you get unrestricted access to the GST Helper workspace, multi-marketplace zip scanning across Amazon, Flipkart, and Meesho, GSTR-1 and GSTR-3B JSON builders, GSTN validation checks, and 3-sheet Excel reconciliation exports for your monthly return filings.',
+      },
+      {
+        heading: '₹49/month All-Access Pass via Razorpay',
+        body: 'After your 15-day trial, continue for ₹49 per 30-day billing cycle through Razorpay using UPI, debit or credit cards, or netbanking. All payments are verified server-side with timing-safe HMAC-SHA256 signatures and recorded as immutable billing receipts on your Firestore account so your subscription status updates instantly upon payment without manual intervention or support tickets.',
+      },
+      {
+        heading: 'One Subscription Unlocks Every Current & Upcoming Tool',
+        body: 'Your ₹49/month All-Access Pass covers GST Helper for Amazon, Flipkart, and Meesho today as well as every upcoming seller tool added to the SellerStack Tool Bank—including marketplace settlement reconciliation, return and claim loss tracking, SKU margin and commission calculators, and multi-platform inventory sync helpers—with zero extra per-tool charges, no long-term lock-in, full GSTN rule validation, and automatic 1-hour deletion of all uploaded tax report files.',
+      },
+    ],
+  },
+  '/guide': {
+    title: 'Marketplace GST Filing Guide — GSTR-1 & GSTR-3B',
+    description:
+      'Step-by-step guide to downloading Amazon, Flipkart & Meesho tax reports and uploading GSTR-1 and GSTR-3B JSON files on gst.gov.in.',
+    ogTitle: 'Step-by-Step E-Commerce GST Filing Guide — SellerStack',
+    ogDescription:
+      'Learn which reports to download from Amazon Seller Central, Flipkart Seller Hub, Meesho Supplier Panel, and GST Portal for error-free filing.',
+    twitterTitle: 'Marketplace GST Filing Guide for Amazon, Flipkart & Meesho',
+    twitterDescription:
+      'Complete checklist to download seller GST reports, run SellerStack consolidation, and upload GSTR-1 & GSTR-3B on gst.gov.in.',
+    h1: 'Step-by-Step GST Filing Guide for E-Commerce Sellers',
+    sections: [
+      {
+        heading: 'Step 1: Download Monthly Marketplace Reports & GSTR-2B',
+        body: 'From Amazon Seller Central, download your MTR B2C CSV and GST Ready-to-File XLSX for the return month. From Flipkart Seller Hub, download the GSTR Return Report XLSX and Sales / Cash Back Report XLSX. From Meesho Supplier Panel, download the GST Report ZIP and Supplier Tax Invoice ZIP as-is without extracting. Also download your GSTR-2B JSON from gst.gov.in if you want Table 4 ITC auto-filled in GSTR-3B.',
+      },
+      {
+        heading: 'Step 2: Consolidate, Validate & Upload on the GST Portal',
+        body: 'Drop the entire folder into SellerStack GST Helper and enter your GSTIN and return period. Review the platform breakdown, Table 12 HSN reconciliation, Table 13 document series, and any GSTN rule warnings such as retired POS remapping or RET191240 checks. Download gstr1_full_<period>.json to upload under Returns Dashboard → GSTR-1 → Prepare Offline on gst.gov.in.',
+      },
+      {
+        heading: 'Step 3: Cross-Check GSTR-3B & Resolve Common Portal Errors',
+        body: 'Compare your GSTR-3B Table 3.1(a) outward taxable supplies, Table 3.2 inter-state breakup, and Table 4 eligible ITC against your downloaded 3-sheet Excel workbook before submitting on gst.gov.in. If you previously received a GSTR-1 portal error report JSON, include it in your upload folder so SellerStack can surface exact row-level fixes before your final submission, and rely on automatic 1-hour ephemeral cleanup for privacy.',
+      },
+    ],
+  },
+};
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function getRouteSeo(pathname: string): { cleanPath: string; config: RouteSeoConfig } {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/gst-helper') {
+    return { cleanPath: '/tool/gst-helper', config: ROUTE_SEO['/tool/gst-helper'] };
+  }
+  if (normalized === '/billing') {
+    return { cleanPath: '/pricing', config: ROUTE_SEO['/pricing'] };
+  }
+  if (normalized === '/help') {
+    return { cleanPath: '/guide', config: ROUTE_SEO['/guide'] };
+  }
+  const config = ROUTE_SEO[normalized] ?? ROUTE_SEO['/'];
+  const cleanPath = ROUTE_SEO[normalized] ? normalized : '/';
+  return { cleanPath, config };
+}
+
+function buildSsrFallbackHtml(config: RouteSeoConfig): string {
+  const sectionsHtml = config.sections
+    .map(
+      (s) => `        <section style="margin-top:20px;">
+          <h2>${escapeHtml(s.heading)}</h2>
+          <p>${escapeHtml(s.body)}</p>
+        </section>`
+    )
+    .join('\n');
+
+  return `<main style="max-width:880px;margin:48px auto;padding:0 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+        <h1>${escapeHtml(config.h1)}</h1>
+${sectionsHtml}
+        <nav aria-label="Primary links" style="margin-top:24px;">
+          <a href="/">Home</a> |
+          <a href="/tool/gst-helper">GST Helper</a> |
+          <a href="/tools">Tool Bank</a> |
+          <a href="/pricing">Pricing (₹49/mo)</a> |
+          <a href="/guide">Filing Guide</a>
+        </nav>
+      </main>`;
+}
+
 export function injectSeoMetadata(html: string, origin: string, pathname: string): string {
-  const cleanPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
-  const canonicalUrl = `${origin}${cleanPath || '/'}`;
+  const { cleanPath, config } = getRouteSeo(pathname);
+  const canonicalUrl = `${origin}${cleanPath === '/' ? '/' : cleanPath}`;
   return html
     .replaceAll('__CANONICAL_URL__', canonicalUrl)
-    .replaceAll('__SITE_ORIGIN__', origin);
+    .replaceAll('__SITE_ORIGIN__', origin)
+    .replaceAll('__PAGE_TITLE__', escapeHtml(config.title))
+    .replaceAll('__PAGE_DESCRIPTION__', escapeHtml(config.description))
+    .replaceAll('__OG_TITLE__', escapeHtml(config.ogTitle))
+    .replaceAll('__OG_DESCRIPTION__', escapeHtml(config.ogDescription))
+    .replaceAll('__TWITTER_TITLE__', escapeHtml(config.twitterTitle))
+    .replaceAll('__TWITTER_DESCRIPTION__', escapeHtml(config.twitterDescription))
+    .replaceAll('__SSR_FALLBACK_HTML__', buildSsrFallbackHtml(config));
 }

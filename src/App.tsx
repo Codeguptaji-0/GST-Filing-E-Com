@@ -32,11 +32,46 @@ function pathnameForRoute(route: AppRoute): string {
   }
 }
 
+const ROUTE_META: Record<AppRoute, { title: string; description: string }> = {
+  home: {
+    title: 'SellerStack — GSTR-1 & GSTR-3B Tool for E-Commerce',
+    description:
+      'Generate portal-ready GSTR-1 & GSTR-3B JSONs from Amazon, Flipkart & Meesho tax reports in seconds. 15-day free trial, then ₹49/month.',
+  },
+  'gst-helper': {
+    title: 'GST Helper — Amazon, Flipkart & Meesho GSTR-1 Tool',
+    description:
+      'Upload raw Amazon, Flipkart, Meesho & GSTR-2B reports to build GSTN-validated GSTR-1 and GSTR-3B JSONs and a 3-sheet Excel audit workbook.',
+  },
+  tools: {
+    title: 'SellerStack Tool Bank — E-Commerce Seller Utilities',
+    description:
+      'Explore the SellerStack Tool Bank for Indian online sellers: live GST Helper plus upcoming settlement, return loss, and margin calculators.',
+  },
+  pricing: {
+    title: 'SellerStack Pricing — 15-Day Free Trial, ₹49/month',
+    description:
+      'Start with a 15-day free trial upon Google sign-in, then ₹49/month via Razorpay UPI, cards, or netbanking for every tool in SellerStack.',
+  },
+  guide: {
+    title: 'Marketplace GST Filing Guide — GSTR-1 & GSTR-3B',
+    description:
+      'Step-by-step guide to downloading Amazon, Flipkart & Meesho tax reports and uploading GSTR-1 and GSTR-3B JSON files on gst.gov.in.',
+  },
+};
+
 export const App: React.FC = () => {
   const { authError } = useAuth();
   const [route, setRoute] = useState<AppRoute>(() =>
     routeFromPathname(window.location.pathname)
   );
+
+  useEffect(() => {
+    const meta = ROUTE_META[route];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+  }, [route]);
 
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);

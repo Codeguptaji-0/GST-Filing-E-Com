@@ -1,0 +1,5 @@
+{
+  "name": "GST Helper for E-Commerce",
+  "description": "Auto-detects Amazon, Flipkart and Meesho seller tax reports and builds ready-to-upload GSTR-1 and GSTR-3B portal JSONs.",
+  "requestFramePermissions": []
+}

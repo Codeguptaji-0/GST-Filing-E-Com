@@ -1,0 +1,29 @@
+{
+  "name": "gst-helper-for-ecommerce",
+  "version": "1.0.0",
+  "description": "Auto-detects Amazon, Flipkart and Meesho seller tax reports and builds ready-to-upload GSTR-1 and GSTR-3B portal JSONs.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "start": "tsx server.ts"
+  },
+  "dependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "@types/nunjucks": "^3.2.6",
+    "adm-zip": "^0.6.1",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "nunjucks": "^3.2.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "xlsx": "^0.18.5"
+  }
+}

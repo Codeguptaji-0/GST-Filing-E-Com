@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "SellerStack account profile, 15-day free trial window, and Rs.49/month All-Access Pass subscription state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User Google account email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the dashboard header."
+        },
+        "planStatus": {
+          "type": "string",
+          "enum": ["trialing", "active", "expired"],
+          "description": "Current subscription entitlement status."
+        },
+        "trialStartedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the 15-day free trial began."
+        },
+        "trialEndsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp 15 days after signup when the free trial expires."
+        },
+        "subscriptionEndsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the current paid Rs.49/month billing cycle."
+        },
+        "lastPaymentId": {
+          "type": "string",
+          "description": "Most recent verified Razorpay payment ID."
+        },
+        "lastOrderId": {
+          "type": "string",
+          "description": "Most recent verified Razorpay order ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile or subscription update."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "planStatus",
+        "trialStartedAt",
+        "trialEndsAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Immutable ledger of verified Razorpay Rs.49/month subscription payments.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "paymentId": {
+          "type": "string",
+          "description": "Razorpay payment ID matching the document ID."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Razorpay order ID."
+        },
+        "amountInr": {
+          "type": "number",
+          "description": "Amount paid in INR (49)."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code (INR)."
+        },
+        "planCode": {
+          "type": "string",
+          "description": "Plan identifier (sellerstack_all_access_monthly)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["captured"],
+          "description": "Verified payment status."
+        },
+        "periodStart": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Subscription cycle start timestamp."
+        },
+        "periodEnd": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Subscription cycle end timestamp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when payment was recorded."
+        }
+      },
+      "required": [
+        "uid",
+        "paymentId",
+        "orderId",
+        "amountInr",
+        "currency",
+        "planCode",
+        "status",
+        "periodStart",
+        "periodEnd",
+        "createdAt"
+      ]
+    },
+    "FilingSummary": {
+      "title": "FilingSummary",
+      "description": "Metadata summary of a seller GST return build run (reports themselves stay ephemeral in memory and auto-delete in 1 hour).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "period": {
+          "type": "string",
+          "description": "Return period in MMYYYY format."
+        },
+        "sellerGstin": {
+          "type": "string",
+          "description": "Detected 15-character seller GSTIN or empty string."
+        },
+        "platformsCount": {
+          "type": "number",
+          "description": "Number of marketplace platforms successfully detected."
+        },
+        "totalTaxable": {
+          "type": "number",
+          "description": "Consolidated taxable value in INR."
+        },
+        "totalTax": {
+          "type": "number",
+          "description": "Consolidated total tax (IGST+CGST+SGST+Cess) in INR."
+        },
+        "b2csRows": {
+          "type": "number",
+          "description": "Number of consolidated Table 7 B2CS rows."
+        },
+        "hsnRows": {
+          "type": "number",
+          "description": "Number of Table 12 HSN rows."
+        },
+        "hasGstr3b": {
+          "type": "boolean",
+          "description": "Whether GSTR-3B JSON was generated."
+        },
+        "hasGstr2b": {
+          "type": "boolean",
+          "description": "Whether GSTR-2B ITC JSON was included."
+        },
+        "warningCount": {
+          "type": "number",
+          "description": "Count of warning items in build guidance."
+        },
+        "errorCount": {
+          "type": "number",
+          "description": "Count of error items in build guidance."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the build run."
+        }
+      },
+      "required": [
+        "uid",
+        "period",
+        "sellerGstin",
+        "platformsCount",
+        "totalTaxable",
+        "totalTax",
+        "b2csRows",
+        "hsnRows",
+        "hasGstr3b",
+        "hasGstr2b",
+        "warningCount",
+        "errorCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account, 15-day free trial dates, and Rs.49/month subscription state. Owner-only read/write."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Immutable Razorpay payment receipts for a user. Owner-only read and create; no updates or deletes."
+    },
+    "/users/{userId}/filings/{filingId}": {
+      "schema": { "$ref": "#/entities/FilingSummary" },
+      "description": "Private audit summary of past GSTR-1/GSTR-3B builds for a user. Owner-only read, create, and delete."
+    }
+  }
+}

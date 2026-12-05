@@ -1,0 +1,265 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Shared Primitives ──
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && !id.matches('.*(/|\\.\\.).*');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 254
+        && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // ── UserProfile Validators ──
+
+    function isValidInitialUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'planStatus',
+          'trialStartedAt',
+          'trialEndsAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'planStatus',
+          'trialStartedAt',
+          'trialEndsAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && isValidEmail(data.email)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.planStatus == 'trialing'
+        && data.trialStartedAt is timestamp
+        && data.trialStartedAt == request.time
+        && data.trialEndsAt is timestamp
+        && data.trialEndsAt >= request.time + duration.value(14, 'd')
+        && data.trialEndsAt <= request.time + duration.value(16, 'd')
+        && data.createdAt is timestamp
+        && data.createdAt == request.time
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function preservesImmutableUserFields(newData, oldData) {
+      return newData.uid == oldData.uid
+        && newData.createdAt == oldData.createdAt
+        && newData.trialStartedAt == oldData.trialStartedAt
+        && newData.trialEndsAt == oldData.trialEndsAt;
+    }
+
+    function isProfileSyncUpdate(newData, oldData) {
+      let diff = newData.diff(oldData).affectedKeys();
+      return diff.hasOnly(['displayName', 'email', 'updatedAt'])
+        && preservesImmutableUserFields(newData, oldData)
+        && isValidEmail(newData.email)
+        && newData.displayName is string
+        && newData.displayName.size() >= 1
+        && newData.displayName.size() <= 120
+        && newData.updatedAt is timestamp
+        && newData.updatedAt == request.time;
+    }
+
+    function isSubscriptionActivationUpdate(newData, oldData, userId) {
+      let diff = newData.diff(oldData).affectedKeys();
+      return diff.hasOnly([
+          'planStatus',
+          'subscriptionEndsAt',
+          'lastPaymentId',
+          'lastOrderId',
+          'updatedAt'
+        ])
+        && preservesImmutableUserFields(newData, oldData)
+        && newData.planStatus == 'active'
+        && newData.subscriptionEndsAt is timestamp
+        && newData.subscriptionEndsAt > request.time
+        && newData.subscriptionEndsAt <= request.time + duration.value(35, 'd')
+        && newData.lastPaymentId is string
+        && newData.lastPaymentId.size() >= 4
+        && newData.lastPaymentId.size() <= 64
+        && isValidId(newData.lastPaymentId)
+        && newData.lastOrderId is string
+        && newData.lastOrderId.size() >= 4
+        && newData.lastOrderId.size() <= 64
+        && newData.updatedAt is timestamp
+        && newData.updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(userId)/payments/$(newData.lastPaymentId));
+    }
+
+    // ── PaymentRecord Validator ──
+
+    function isValidPaymentRecord(data, userId, paymentId) {
+      return data.keys().hasAll([
+          'uid',
+          'paymentId',
+          'orderId',
+          'amountInr',
+          'currency',
+          'planCode',
+          'status',
+          'periodStart',
+          'periodEnd',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'paymentId',
+          'orderId',
+          'amountInr',
+          'currency',
+          'planCode',
+          'status',
+          'periodStart',
+          'periodEnd',
+          'createdAt'
+        ])
+        && data.uid == userId
+        && data.paymentId == paymentId
+        && data.orderId is string
+        && data.orderId.size() >= 4
+        && data.orderId.size() <= 64
+        && data.amountInr is number
+        && data.amountInr == 49
+        && data.currency == 'INR'
+        && data.planCode == 'sellerstack_all_access_monthly'
+        && data.status == 'captured'
+        && data.periodStart is timestamp
+        && data.periodEnd is timestamp
+        && data.periodEnd > data.periodStart
+        && data.periodEnd <= request.time + duration.value(35, 'd')
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // ── FilingSummary Validator ──
+
+    function isValidFilingSummary(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'period',
+          'sellerGstin',
+          'platformsCount',
+          'totalTaxable',
+          'totalTax',
+          'b2csRows',
+          'hsnRows',
+          'hasGstr3b',
+          'hasGstr2b',
+          'warningCount',
+          'errorCount',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'period',
+          'sellerGstin',
+          'platformsCount',
+          'totalTaxable',
+          'totalTax',
+          'b2csRows',
+          'hsnRows',
+          'hasGstr3b',
+          'hasGstr2b',
+          'warningCount',
+          'errorCount',
+          'createdAt'
+        ])
+        && data.uid == userId
+        && data.period is string
+        && data.period.size() <= 16
+        && data.sellerGstin is string
+        && data.sellerGstin.size() <= 20
+        && data.platformsCount is number
+        && data.platformsCount >= 0
+        && data.platformsCount <= 20
+        && data.totalTaxable is number
+        && data.totalTax is number
+        && data.b2csRows is number
+        && data.b2csRows >= 0
+        && data.hsnRows is number
+        && data.hsnRows >= 0
+        && data.hasGstr3b is bool
+        && data.hasGstr2b is bool
+        && data.warningCount is number
+        && data.warningCount >= 0
+        && data.errorCount is number
+        && data.errorCount >= 0
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // ── Collection Rules ──
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isEmailVerified()
+        && isValidId(userId)
+        && isValidInitialUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isEmailVerified()
+        && (
+          isProfileSyncUpdate(request.resource.data, resource.data)
+          || isSubscriptionActivationUpdate(request.resource.data, resource.data, userId)
+        );
+      allow delete: if false;
+
+      match /payments/{paymentId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isEmailVerified()
+          && isValidId(paymentId)
+          && isValidPaymentRecord(request.resource.data, userId, paymentId);
+        allow update, delete: if false;
+      }
+
+      match /filings/{filingId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isEmailVerified()
+          && isValidId(filingId)
+          && isValidFilingSummary(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isEmailVerified();
+      }
+    }
+
+    // ── Default-Deny Catch-All ──
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
